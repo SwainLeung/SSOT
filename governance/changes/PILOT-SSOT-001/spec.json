@@ -1,0 +1,36 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L2",
+  "change_id": "PILOT-SSOT-001",
+  "intent": "复制策略里的 wildcard root 只能落在仓库根目录内，防止配置把目标指向仓库外。",
+  "scope": [
+    "target_roots/project_roots/bootstrap_sources/archive_roots 的根校验"
+  ],
+  "non_goals": [
+    "不改变合法 wildcard 的匹配行为",
+    "不引入新的 registry 字段",
+    "不改 guard/report 逻辑"
+  ],
+  "acceptance": [
+    "target_roots 指向仓库外时抛 CopyPolicyError，消息含 escapes repository root",
+    "合法 *.com 仍可正常复制"
+  ],
+  "nfr": [
+    "纯路径校验，无 IO 写入",
+    "错误类型必须是 CopyPolicyError，不得泄漏 ValueError"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为维护者，我不能让 registry 的 wildcard 把复制目标带到仓库外",
+      "acceptance": [
+        "target_roots=['../outside/*'] 时 execute 抛 CopyPolicyError"
+      ],
+      "edge_cases": [
+        "合法 wildcard 不受影响",
+        "非 wildcard 的相对路径仍在仓库内校验"
+      ]
+    }
+  ]
+}

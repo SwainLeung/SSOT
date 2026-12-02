@@ -1,0 +1,17 @@
+{
+  "schema_version": "vibe-delivery-trace@1.0.0",
+  "change_id": "PILOT-SSOT-001",
+  "links": [
+    {
+      "req": "REQ-001",
+      "task": "TASK-01",
+      "files": [
+        "src/ssot_guard/copy_policy.py"
+      ],
+      "tests": [
+        "test_wildcard_target_root_cannot_escape_repository"
+      ],
+      "status": "covered"
+    }
+  ]
+}

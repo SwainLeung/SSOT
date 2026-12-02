@@ -1,0 +1,24 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "ssot.copy-policy",
+  "contexts": [
+    {
+      "name": "ssot.copy-policy",
+      "responsibility": "复制模式与目标根校验"
+    },
+    {
+      "name": "ssot.registry",
+      "responsibility": "提供 roots 配置，只读"
+    }
+  ],
+  "language": {
+    "root": "registry 中声明的允许目录",
+    "wildcard": "Path.glob 模式",
+    "逃逸": "解析后不在仓库根内的路径"
+  },
+  "invariants": [
+    "任何 root 解析后必须位于仓库根内",
+    "错误必须是 CopyPolicyError",
+    "合法 wildcard 行为不变"
+  ]
+}

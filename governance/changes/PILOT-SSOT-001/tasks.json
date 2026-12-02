@@ -1,0 +1,17 @@
+{
+  "schema_version": "vibe-delivery-tasks@1.0.0",
+  "change_id": "PILOT-SSOT-001",
+  "tasks": [
+    {
+      "id": "TASK-01",
+      "req": "REQ-001",
+      "title": "拒绝逃逸的 target/project root",
+      "files": [
+        "src/ssot_guard/copy_policy.py",
+        "tests/test_copy_policy.py"
+      ],
+      "test": "test_wildcard_target_root_cannot_escape_repository",
+      "depends_on": []
+    }
+  ]
+}
