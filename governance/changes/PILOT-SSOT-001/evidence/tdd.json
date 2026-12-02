@@ -1,0 +1,24 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "PILOT-SSOT-001",
+  "mode": "tdd-real",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_wildcard_target_root_cannot_escape_repository",
+      "red": {
+        "at": "2026-12-02T12:34:31.683652Z",
+        "exit_code": 1,
+        "test_sha256": "7edf53948eaa9b1890222bff5329fa707a23a8f9c3011032794454f19e5472c5",
+        "output_sha256": "ae09d96cf5fe557e4b4d9a37d102b224cf5986a3c1dcc2663a540e192a9b6327"
+      },
+      "green": {
+        "at": "2026-12-02T12:34:41.953600Z",
+        "exit_code": 0,
+        "test_sha256": "7edf53948eaa9b1890222bff5329fa707a23a8f9c3011032794454f19e5472c5",
+        "output_sha256": "c4c782afbd3cee32c334f7a416bb252fefcbf428698a957a3bfbef4f3bf18e38"
+      }
+    }
+  ],
+  "known_gaps": []
+}

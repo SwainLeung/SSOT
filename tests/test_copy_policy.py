@@ -80,3 +80,16 @@ class CopyPolicyTests(unittest.TestCase):
             (project / "build/data").mkdir(parents=True)
             result = execute("generated", source, destination, root, registry, apply=True)
             self.assertTrue(result["applied"])
+
+    def test_wildcard_target_root_cannot_escape_repository(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            root.mkdir()
+            outside = Path(directory) / "outside"
+            (outside / "project/build/data").mkdir(parents=True)
+            source = root / "input.txt"
+            source.write_text("generated\n", encoding="utf-8")
+            registry = {"target_roots": ["../outside/*"], "generated_subpaths": ["build/data"]}
+            with self.assertRaises(CopyPolicyError) as error:
+                execute("generated", source, outside / "project/build/data/out.txt", root, registry)
+            self.assertIn("escapes repository root", str(error.exception))

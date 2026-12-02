@@ -23,7 +23,13 @@ def _inside(path: Path, parent: Path) -> bool:
 
 
 def _roots(base: Path, values: list[str]) -> list[Path]:
-    return [(base / value).resolve() for value in values]
+    roots: list[Path] = []
+    for value in values:
+        root = (base / value).resolve()
+        if not _inside(root, base):
+            raise CopyPolicyError(f"configured root escapes repository root: {value}")
+        roots.append(root)
+    return roots
 
 
 def _project_for(path: Path, base: Path, registry: dict) -> Path | None:
@@ -33,6 +39,8 @@ def _project_for(path: Path, base: Path, registry: dict) -> Path | None:
         if not matches and not any(char in pattern_text for char in "*?["):
             matches = [base / pattern_text]
         for target_root in matches:
+            if not _inside(target_root.resolve(), base):
+                raise CopyPolicyError(f"target root escapes repository root: {pattern_text}")
             if any(char in pattern_text for char in "*[") and not target_root.is_dir():
                 continue
             if not _inside(path, target_root):
@@ -44,7 +52,12 @@ def _project_for(path: Path, base: Path, registry: dict) -> Path | None:
                 return (target_root / relative.parts[0]).resolve()
     projects = []
     for pattern in registry.get("project_roots", []):
-        projects.extend(item for item in base.glob(str(pattern)) if item.is_dir())
+        for item in base.glob(str(pattern)):
+            if not item.is_dir():
+                continue
+            if not _inside(item.resolve(), base):
+                raise CopyPolicyError(f"project root escapes repository root: {pattern}")
+            projects.append(item)
     candidates = [item.resolve() for item in projects if _inside(path, item)]
     return max(candidates, key=lambda item: len(item.parts), default=None)
 

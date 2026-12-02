@@ -1,0 +1,16 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "PILOT-SSOT-001",
+  "title": "拒绝 wildcard root 逃逸仓库根目录",
+  "owner": "ssot-maintainer",
+  "declared_tier": "T1",
+  "tier_reason": "单一复制策略函数的安全边界收紧，无资金/权限/真值写入",
+  "signals": [],
+  "diff_lines": 24,
+  "files": [
+    "src/ssot_guard/copy_policy.py",
+    "tests/test_copy_policy.py"
+  ],
+  "known_gaps": [],
+  "created_at": "2026-12-02T12:33:00Z"
+}
